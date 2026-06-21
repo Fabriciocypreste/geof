@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-title: "Montserrat", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-charcoal: #0B1F2A;
+  --color-brand-graphite: #1C1C1C;
+  --color-brand-ice: #F4F1EA;
+  --color-brand-metal: #8A8F91;
+  --color-brand-darkgray: #4B5357;
+  --color-brand-gold: #C9A45C;
+  --color-brand-goldlight: #E2C88F;
+}
+
+/* Base custom ambient backdrop for the entire app */
+body {
+  background-color: #06131B;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(201, 164, 92, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(201, 164, 92, 0.06) 0%, transparent 45%);
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Custom fine utility textures */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(201, 164, 92, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 164, 92, 0.03) 1px, transparent 1px);
+}
+
+.blueprint-grid-dark {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(201, 164, 92, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 164, 92, 0.04) 1px, transparent 1px);
+}
+
+/* visionOS Frosted Glassmorphism ***************************************** */
+.vision-glass {
+  background: rgba(11, 31, 42, 0.65);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(201, 164, 92, 0.15);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 12px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+.vision-glass-gold {
+  background: rgba(11, 31, 42, 0.75);
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  box-shadow: 
+    inset 0 1px 2px rgba(201, 164, 92, 0.15),
+    0 0 25px rgba(201, 164, 92, 0.1),
+    0 16px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+.vision-glass-interactive {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vision-glass-interactive:hover {
+  background: rgba(11, 31, 42, 0.85);
+  border-color: rgba(201, 164, 92, 0.45);
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: 
+    inset 0 1px 3px rgba(226, 200, 143, 0.2),
+    0 0 35px rgba(201, 164, 92, 0.18),
+    0 24px 60px -15px rgba(0, 0, 0, 0.9);
+}
+
+/* Steel escutcheon metallic reflection effect */
+.steel-gradient {
+  background: linear-gradient(135deg, #1C1C1C 0%, #292E31 50%, #121212 100%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #C9A45C 0%, #E2C88F 50%, #9C7E41 100%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #E2C88F 0%, #C9A45C 50%, #9C7E41 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Polished visionOS gold button with metallic light reflection */
+.vision-btn-gold {
+  background: linear-gradient(135deg, #E2C88F 0%, #C9A45C 50%, #967433 100%);
+  color: #0B1F2A;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 4px 15px rgba(201, 164, 92, 0.3);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vision-btn-gold:hover {
+  background: linear-gradient(135deg, #ECCF96 0%, #D8B46C 50%, #A68749 100%);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.45),
+    0 8px 25px rgba(201, 164, 92, 0.45);
+  transform: translateY(-2px);
+}
+
+.vision-btn-gold:active {
+  transform: translateY(1px);
+}
+
+/* Diagonal executive overlays */
+.diagonal-split-primary {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+
+.diagonal-split-secondary {
+  clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Smooth custom glass cards */
+.glass-premium {
+  background: rgba(11, 31, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+/* Input styles wrapper */
+.premium-input {
+  background: rgba(6, 19, 27, 0.7);
+  border: 1px solid rgba(201, 164, 92, 0.25);
+  color: #F4F1EA;
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+  border-color: #E2C88F;
+  box-shadow: 0 0 15px rgba(201, 164, 92, 0.35);
+  outline: none;
+}
+

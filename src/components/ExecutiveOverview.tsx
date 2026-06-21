@@ -85,7 +85,14 @@ function StatCard({
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group relative overflow-hidden bg-white/40 backdrop-blur-md border border-white/85 p-6 rounded-lg shadow-[0_8px_32px_0_rgba(171,142,84,0.03)] hover:shadow-[0_24px_50px_rgba(171,142,84,0.1)] hover:bg-white/60 hover:border-brand-gold/30 transition-all duration-500 flex flex-col justify-between min-h-[175px]"
+      whileHover={{ 
+        y: -10, 
+        scale: 1.02,
+        borderColor: 'rgba(201, 164, 92, 0.5)',
+        boxShadow: '0 24px 50px -12px rgba(201, 164, 92, 0.22), 0 0 20px 2px rgba(201, 164, 92, 0.12)' 
+      }}
+      transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+      className="group relative overflow-hidden bg-white/50 backdrop-blur-md border border-white/85 p-6 rounded-lg shadow-[0_8px_32px_0_rgba(171,142,84,0.03)] flex flex-col justify-between min-h-[175px] cursor-pointer transition-colors duration-300"
     >
       {/* Specular fluid visionOS backlighting */}
       <div 
@@ -241,8 +248,14 @@ export default function ExecutiveOverview() {
               return (
                 <motion.div
                   key={idx}
-                  whileHover={{ y: -6 }}
-                  className="bg-white border border-brand-metal/35 p-6 rounded-sm shadow-sm md:shadow-md hover:shadow-xl transition-all relative flex flex-col justify-between group overflow-hidden"
+                  whileHover={{ 
+                    y: -10, 
+                    scale: 1.025,
+                    borderColor: 'rgba(201, 164, 92, 0.65)',
+                    boxShadow: '0 24px 50px -12px rgba(201, 164, 92, 0.25), 0 0 20px 2px rgba(201, 164, 92, 0.18)'
+                  }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+                  className="bg-white/95 border border-brand-metal/35 p-6 rounded-md shadow-sm relative flex flex-col justify-between group overflow-hidden cursor-pointer transition-colors duration-300"
                 >
                   {/* Subtle hover accent corner line */}
                   <div className="absolute top-0 left-0 w-2 h-full bg-brand-gold scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-300" />

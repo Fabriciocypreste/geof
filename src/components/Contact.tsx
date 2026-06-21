@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Phone, Mail, MapPin, Clock, ShieldAlert, Award, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ShieldAlert, Award, ExternalLink, Linkedin, Instagram, Home } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ContactProps {
   onQuoteClick: () => void;
 }
 
 export default function Contact({ onQuoteClick }: ContactProps) {
+  const { t } = useLanguage();
   const contactDetails = [
     {
       icon: Phone,
@@ -113,6 +115,42 @@ export default function Contact({ onQuoteClick }: ContactProps) {
               >
                 Request Proposal
               </button>
+            </div>
+
+            {/* Premium Social Media Links */}
+            <div className="mt-10 pt-8 border-t border-brand-metal/15">
+              <span className="text-[10px] font-mono text-brand-gold uppercase tracking-wider font-bold block mb-4">
+                {t('Connect & Follow')}
+              </span>
+              <div className="flex flex-wrap gap-4">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-4 py-2 bg-brand-charcoal hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight text-brand-gold text-xs font-mono font-bold tracking-wider uppercase border border-brand-gold/30 rounded shadow-md active:scale-95 transition-all cursor-pointer"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-4 py-2 bg-brand-charcoal hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight text-brand-gold text-xs font-mono font-bold tracking-wider uppercase border border-brand-gold/30 rounded shadow-md active:scale-95 transition-all cursor-pointer"
+                >
+                  <Instagram className="w-3.5 h-3.5" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href="https://houzz.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 px-4 py-2 bg-brand-charcoal hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight text-brand-gold text-xs font-mono font-bold tracking-wider uppercase border border-brand-gold/30 rounded shadow-md active:scale-95 transition-all cursor-pointer"
+                >
+                  <Home className="w-3.5 h-3.5" />
+                  <span>Houzz</span>
+                </a>
+              </div>
             </div>
           </div>
 

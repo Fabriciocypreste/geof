@@ -76,6 +76,8 @@ export default function ProposalForm({ initialServiceType = '' }: ProposalFormPr
   const [estService, setEstService] = useState('Decks & Outdoor Living');
   const [sqFootage, setSqFootage] = useState(450);
   const [materialTier, setMaterialTier] = useState<'Standard' | 'Premium' | 'Heirloom'>('Premium');
+  const [siteComplexity, setSiteComplexity] = useState<'Standard Access' | 'Historic Restriction' | 'Coastal Overhaul' | 'Structural Alteration'>('Standard Access');
+  const [timelineSpeed, setTimelineSpeed] = useState<'Balanced Development' | 'Accelerated Schedule' | 'Staged Phasing'>('Balanced Development');
   const [estimateApplied, setEstimateApplied] = useState(false);
 
   // Sync prop changes (e.g. from service grids clicking)
@@ -191,17 +193,81 @@ export default function ProposalForm({ initialServiceType = '' }: ProposalFormPr
     }
   };
 
+  const getComplexityDetails = (complexity: string) => {
+    switch (complexity) {
+      case 'Standard Access':
+        return { mult: 1.0, desc: 'Standard straightforward access conditions with regular site footprints.' };
+      case 'Historic Restriction':
+        return { mult: 1.25, desc: 'Strict municipal zoning & historic landmarks commission guidelines compliance.' };
+      case 'Coastal Overhaul':
+        return { mult: 1.35, desc: 'Corrosive wind/salt barrier shielding, triple galvanized fasteners & composite support wraps.' };
+      case 'Structural Alteration':
+        return { mult: 1.5, desc: 'Complex surgical interventions involving load-bearing beams or reinforced concrete spans.' };
+      default:
+        return { mult: 1.0, desc: '' };
+    }
+  };
+
+  const getTimelineDetails = (speed: string) => {
+    switch (speed) {
+      case 'Balanced Development':
+        return { costMult: 1.0, hourMult: 1.0, desc: 'Orderly progressive scheduling conforming to primary design timelines.' };
+      case 'Accelerated Schedule':
+        return { costMult: 1.22, hourMult: 0.9, desc: 'Expedited sequencing with overlapping trade coordination & overtime priority.' };
+      case 'Staged Phasing':
+        return { costMult: 1.08, hourMult: 1.15, desc: 'Constructed in discrete sequential stages to minimize local property disruptions.' };
+      default:
+        return { costMult: 1.0, hourMult: 1.0, desc: '' };
+    }
+  };
+
   const currentTier = getTierDetails(materialTier);
+  const currentComplexity = getComplexityDetails(siteComplexity);
+  const currentTimeline = getTimelineDetails(timelineSpeed);
   const { rate: baseRate, hours: baseHoursSqft } = getBaseSpecs(estService);
 
-  const baseCostCalculated = sqFootage * baseRate * currentTier.mult;
-  const baseHoursCalculated = sqFootage * baseHoursSqft * currentTier.mult;
+  const baseCostCalculated = sqFootage * baseRate * currentTier.mult * currentComplexity.mult * currentTimeline.costMult;
+  const baseHoursCalculated = sqFootage * baseHoursSqft * currentTier.mult * currentComplexity.mult * currentTimeline.hourMult;
 
   const lowCost = Math.round((baseCostCalculated * 0.92) / 100) * 100;
   const highCost = Math.round((baseCostCalculated * 1.15) / 100) * 100;
 
   const lowHours = Math.round(baseHoursCalculated * 0.9);
   const highHours = Math.round(baseHoursCalculated * 1.22);
+
+  // Calculate the Estimated Project Scale Indicator metrics
+  const scaleScore = baseCostCalculated;
+  let projectScaleLabel = 'Micro-Repair';
+  let projectScalePercent = 15;
+  let projectScaleColor = 'bg-emerald-500';
+  let projectScaleTextClass = 'text-emerald-400';
+  let projectScaleDescription = 'Faceted repairs, custom trim-outs, or localized surface updates.';
+  
+  if (scaleScore >= 250000) {
+    projectScaleLabel = 'Monumental Estate / Commercial';
+    projectScalePercent = 100;
+    projectScaleColor = 'bg-[#e5c158]';
+    projectScaleTextClass = 'text-[#e5c158]';
+    projectScaleDescription = 'Heavy full-site architectural overhauls, high-spec historical framing & multiple custom structures.';
+  } else if (scaleScore >= 100000) {
+    projectScaleLabel = 'High-Spec Luxury Build';
+    projectScalePercent = 75;
+    projectScaleColor = 'bg-brand-goldlight';
+    projectScaleTextClass = 'text-brand-goldlight';
+    projectScaleDescription = 'Complete kitchen/bath transformations, multi-tier premium outdoor decks & master millwork integrations.';
+  } else if (scaleScore >= 45000) {
+    projectScaleLabel = 'Deluxe Executive Custom';
+    projectScalePercent = 50;
+    projectScaleColor = 'bg-brand-gold';
+    projectScaleTextClass = 'text-brand-gold';
+    projectScaleDescription = 'Complex layouts, extensive carpentry expansions or customized room redesigns using premium materials.';
+  } else if (scaleScore >= 15000) {
+    projectScaleLabel = 'Standard Residential / Custom';
+    projectScalePercent = 30;
+    projectScaleColor = 'bg-brand-metal';
+    projectScaleTextClass = 'text-brand-metal';
+    projectScaleDescription = 'Standard residential decks, localized trim or flooring renovations with regular compliance.';
+  }
 
   let calculatedTimeline = '1 - 2 Weeks';
   if (highHours > 500) {
@@ -276,8 +342,11 @@ export default function ProposalForm({ initialServiceType = '' }: ProposalFormPr
 • Category: ${estService}
 • Site Scale: Approx. ${sqFootage} sq. ft.
 • Specification Quality: ${materialTier === 'Standard' ? 'Selected Contractor Standard' : materialTier === 'Premium' ? 'Ultra-Premium Architectural Refit' : 'Elite Bespoke Heirloom Craft'}
+• Site Complexity Conditions: ${siteComplexity}
+• Operational Priority Velocity: ${timelineSpeed}
 • Anticipated Commit: ${lowHours}-${highHours} Direct Master Artisan Hours
 • Expected Construction Duration: ${calculatedTimeline}
+• Projected Scale Classification: ${projectScaleLabel}
 • Initial Invest Bracket Target: ${formattedCostRange}
 ---------------------------------
 [ADDITIONAL RESIDENTIAL SPECIFICATIONS & CUSTOM WISHES]:
@@ -436,10 +505,91 @@ ${prev.projectDescription.includes('[AUTO-ESTIMATED SCOPE')
                     {currentTier.desc}
                   </p>
                 </div>
+
+                {/* Site Complexity Option Dropdown */}
+                <div className="flex flex-col">
+                  <label htmlFor="siteComplexity" className="text-[10px] font-mono text-brand-gold uppercase font-bold mb-1.5 flex justify-between items-center">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-brand-gold/60" />
+                      <span>{t('Site Complexity & Conditions')}</span>
+                    </span>
+                    <span className="text-brand-metal/60 font-light lowercase">click to customize</span>
+                  </label>
+                  <div className="relative group">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-gold/40 group-focus-within:text-brand-goldlight transition-colors duration-200 pointer-events-none z-10">
+                      <MapPin className="w-4 h-4" />
+                    </span>
+                    <select
+                      id="siteComplexity"
+                      value={siteComplexity}
+                      onChange={(e) => setSiteComplexity(e.target.value as any)}
+                      className="premium-input w-full pl-10 pr-4 py-3 rounded text-xs text-brand-ice bg-[#0f1115] border border-brand-gold/25 hover:border-brand-gold/50 focus:border-brand-goldlight focus:bg-[#07080a] focus:ring-2 focus:ring-brand-gold/30 focus:shadow-[0_0_18px_rgba(188,149,76,0.25)] transition-all duration-300 outline-none cursor-pointer"
+                    >
+                      <option value="Standard Access" className="bg-[#0f1115] text-brand-ice">Standard Access</option>
+                      <option value="Historic Restriction" className="bg-[#0f1115] text-brand-ice">Historic Restriction</option>
+                      <option value="Coastal Overhaul" className="bg-[#0f1115] text-brand-ice">Coastal Overhaul</option>
+                      <option value="Structural Alteration" className="bg-[#0f1115] text-brand-ice">Structural Alteration</option>
+                    </select>
+                  </div>
+                  <p className="text-[10px] text-brand-metal/70 mt-1.5 font-light leading-snug">
+                    {currentComplexity.desc}
+                  </p>
+                </div>
+
+                {/* Operational priority selection dropdown */}
+                <div className="flex flex-col">
+                  <label htmlFor="timelineSpeed" className="text-[10px] font-mono text-brand-gold uppercase font-bold mb-1.5 flex justify-between items-center">
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-brand-gold/60" />
+                      <span>{t('Deployment Priority Window')}</span>
+                    </span>
+                    <span className="text-brand-metal/60 font-light lowercase">impacts layout sequencing</span>
+                  </label>
+                  <div className="relative group">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-gold/40 group-focus-within:text-brand-goldlight transition-colors duration-200 pointer-events-none z-10">
+                      <Clock className="w-4 h-4" />
+                    </span>
+                    <select
+                      id="timelineSpeed"
+                      value={timelineSpeed}
+                      onChange={(e) => setTimelineSpeed(e.target.value as any)}
+                      className="premium-input w-full pl-10 pr-4 py-3 rounded text-xs text-brand-ice bg-[#0f1115] border border-brand-gold/25 hover:border-brand-gold/50 focus:border-brand-goldlight focus:bg-[#07080a] focus:ring-2 focus:ring-brand-gold/30 focus:shadow-[0_0_18px_rgba(188,149,76,0.25)] transition-all duration-300 outline-none cursor-pointer"
+                    >
+                      <option value="Balanced Development" className="bg-[#0f1115] text-brand-ice">Balanced Development</option>
+                      <option value="Accelerated Schedule" className="bg-[#0f1115] text-brand-ice">Accelerated Schedule</option>
+                      <option value="Staged Phasing" className="bg-[#0f1115] text-brand-ice">Staged Phasing</option>
+                    </select>
+                  </div>
+                  <p className="text-[10px] text-brand-metal/70 mt-1.5 font-light leading-snug">
+                    {currentTimeline.desc}
+                  </p>
+                </div>
               </div>
 
               {/* Dynamic Instant Projection Visualizer */}
               <div className="mt-8 bg-brand-charcoal/80 border border-brand-gold/25 p-5 rounded-lg space-y-4">
+                <div className="border-b border-brand-gold/15 pb-3 space-y-2">
+                  <div className="flex justify-between items-center text-[9px] font-mono">
+                    <span className="text-brand-metal uppercase font-bold tracking-wider">PROJECT SCALE INDICATOR</span>
+                    <span className={`font-black uppercase tracking-wider ${projectScaleTextClass}`}>
+                      {projectScaleLabel}
+                    </span>
+                  </div>
+                  
+                  {/* Visually polished visionOS progress scale meter bar */}
+                  <div className="h-1.5 bg-[#0a0c0f] rounded-full overflow-hidden relative shadow-inner">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${projectScalePercent}%` }}
+                      transition={{ duration: 0.6, ease: 'easeOut' }}
+                      className={`h-full rounded-full ${projectScaleColor} opacity-90 shadow-[0_0_8px_rgba(201,164,92,0.4)]`}
+                    />
+                  </div>
+                  <p className="text-[10px] text-brand-metal/70 font-light leading-relaxed">
+                    {projectScaleDescription}
+                  </p>
+                </div>
+
                 <span className="text-[9px] font-mono text-brand-metal uppercase tracking-widest block font-bold">
                   PROJECT SPECIFICATION REPORT
                 </span>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Award, Hammer, Compass, Shield, ArrowRight, User, Calendar, FileText, MapPin } from 'lucide-react';
+import { Award, Hammer, Compass, Shield, ArrowRight, User, Calendar, FileText, MapPin, ChevronRight, ChevronLeft, Minimize2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { GGiantLogo, ArqevonLogo } from './BrandingLogos';
 
@@ -137,154 +137,274 @@ export default function Hero({ onQuoteClick }: HeroProps) {
             </motion.div>
           </div>
 
-          {/* Right graphic presentation card - Executive Report Cover Recreation */}
+          {/* Right graphic presentation card - Rebuilders Luxury Showcase Slider */}
           <div className="lg:col-span-5 w-full relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotate: 1 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative bg-[#0d1118]/95 border-2 border-brand-gold/60 rounded-lg p-5 sm:p-6 shadow-2xl overflow-hidden select-none"
-            >
-              {/* Subtle background technical mesh pattern */}
-              <div className="absolute inset-0 blueprint-grid opacity-[0.06] pointer-events-none" />
-
-              {/* Decorative engineering corner frames */}
-              <div className="absolute top-0 right-0 w-12 h-[2px] bg-brand-gold" />
-              <div className="absolute top-0 right-0 w-[2px] h-12 bg-brand-gold" />
-              <div className="absolute bottom-0 left-0 w-12 h-[2px] bg-brand-gold" />
-              <div className="absolute bottom-0 left-0 w-[2px] h-12 bg-brand-gold" />
-
-              {/* LOGOS TOP REGISTER */}
-              <div className="grid grid-cols-2 gap-4 items-center pb-4 border-b border-brand-gold/15">
-                {/* G-Giant Logo Panel */}
-                <div className="flex flex-col items-center text-center">
-                  <GGiantLogo className="w-16 h-16 hover:scale-105 transition-transform duration-300" />
-                  <span className="text-[10px] font-heading font-black text-brand-ice tracking-tight mt-1">
-                    G-GIANT CONSTRUCTION INC.
-                  </span>
-                  <span className="text-[6.5px] font-mono text-brand-gold/80 tracking-widest mt-0.5 leading-none">
-                    BUILT ON QUALITY. FINISHED WITH PRIDE.
-                  </span>
-                </div>
-
-                {/* Arqevon Logo Panel */}
-                <div className="flex flex-col items-center text-center border-l border-brand-gold/15 pl-4">
-                  <ArqevonLogo className="w-16 h-16 hover:scale-105 transition-transform duration-300" />
-                  <span className="text-[10px] font-heading font-black text-brand-ice tracking-tight mt-1">
-                    ARQEVON BUILDERS
-                  </span>
-                  <span className="text-[6.5px] font-mono text-brand-gold/80 tracking-widest mt-0.5 leading-none">
-                    BUILDING SPACES. CREATING VALUE.
-                  </span>
-                </div>
-              </div>
-
-              {/* MAIN COVER REPORT TYPOGRAPHY */}
-              <div className="py-6 text-center">
-                {/* PART 1 Badge banner header */}
-                <div className="flex justify-center items-center gap-3 mb-1.5">
-                  <div className="w-8 h-[1px] bg-brand-gold/30" />
-                  <span className="text-[9px] font-mono font-bold text-brand-gold tracking-[0.2em] uppercase">
-                    PARTE 1 / PART 1
-                  </span>
-                  <div className="w-8 h-[1px] bg-brand-gold/30" />
-                </div>
-
-                <h3 className="font-title text-3xl sm:text-4xl font-extrabold text-brand-ice tracking-tight uppercase leading-none">
-                  EXECUTIVE REPORT
-                </h3>
-                
-                <p className="font-sans text-[10px] text-brand-metal font-medium uppercase tracking-[0.18em] mt-1.5">
-                  PROJECT OVERVIEW AND PROPOSAL
-                </p>
-
-                {/* Golden minimalist house graphic frame anchor */}
-                <div className="flex justify-center items-center gap-3 mt-4">
-                  <div className="w-12 h-[1px] bg-brand-gold/20" />
-                  <svg className="w-7 h-5 text-brand-gold/70" viewBox="0 0 30 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15 2 L27 12 L24 12 L24 18 L18 18 L18 13 L12 13 L12 18 L6 18 L6 12 L3 12 Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                    <rect x="13" y="7" width="4" height="4" stroke="currentColor" strokeWidth="1" />
-                  </svg>
-                  <div className="w-12 h-[1px] bg-brand-gold/20" />
-                </div>
-              </div>
-
-              {/* INTEGRATED DARK LOCATION STRAP */}
-              <div className="bg-[#080b0f] border-y border-brand-gold/30 py-2.5 px-4 rounded mb-5 flex items-center gap-3">
-                <div className="bg-brand-gold/10 p-1.5 rounded text-brand-gold border border-brand-gold/25 relative">
-                  <MapPin className="w-4 h-4" />
-                  <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[8px] font-mono text-brand-metal tracking-wider uppercase block leading-none">
-                    PROPERTY SITE ADDRESS
-                  </span>
-                  <span className="text-[11px] sm:text-[12px] font-heading font-black text-brand-ice tracking-wide mt-0.5 block">
-                    71 CONANT ST, BEVERLY, MA 01915
-                  </span>
-                </div>
-              </div>
-
-              {/* EXECUTIVE REPORT DOSSIER GRID */}
-              <div className="grid grid-cols-3 gap-2 border-b border-brand-gold/15 pb-4 mb-4 select-none">
-                {/* PREPARED FOR user info */}
-                <div className="flex flex-col items-center text-center">
-                  <div className="bg-brand-gold hover:brightness-110 p-1.5 rounded-full text-brand-charcoal mb-1 w-7 h-7 flex items-center justify-center shadow-md">
-                    <User className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-[7.5px] text-brand-metal font-mono block uppercase leading-none">PREPARED FOR:</span>
-                  <span className="text-[10px] font-heading font-bold text-brand-ice mt-0.5 leading-tight block">
-                    James Elliott
-                  </span>
-                  <span className="text-[7px] text-brand-metal/60 font-mono block mt-0.5 truncate max-w-full">
-                    Property Owner
-                  </span>
-                </div>
-
-                {/* COMMISSION DATE info */}
-                <div className="flex flex-col items-center text-center border-x border-brand-gold/10 px-1">
-                  <div className="bg-brand-gold hover:brightness-110 p-1.5 rounded-full text-brand-charcoal mb-1 w-7 h-7 flex items-center justify-center shadow-md">
-                    <Calendar className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-[7.5px] text-brand-metal font-mono block uppercase leading-none">DATE:</span>
-                  <span className="text-[10px] font-heading font-bold text-brand-ice mt-0.5 leading-tight block">
-                    May 21, 2025
-                  </span>
-                  <span className="text-[7px] text-brand-metal/60 font-mono block mt-0.5">
-                    Strategic Phase
-                  </span>
-                </div>
-
-                {/* PREPARED BY partnership info */}
-                <div className="flex flex-col items-center text-center">
-                  <div className="bg-brand-gold hover:brightness-110 p-1.5 rounded-full text-brand-charcoal mb-1 w-7 h-7 flex items-center justify-center shadow-md">
-                    <FileText className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-[7.5px] text-brand-metal font-mono block uppercase leading-none">PREPARED BY:</span>
-                  <span className="text-[8px] font-heading font-bold text-brand-ice mt-0.5 leading-tight block truncate max-w-full">
-                    G-Giant & Arqevon
-                  </span>
-                  <span className="text-[7px] text-brand-metal/60 font-mono block mt-0.5">
-                    Fully Insured
-                  </span>
-                </div>
-              </div>
-
-              {/* FOOTER METADATA LABEL STRAP */}
-              <div className="bg-[#0a0d13] p-2 rounded flex items-center justify-center gap-1.5 border border-brand-gold/25">
-                <Award className="w-3.5 h-3.5 text-brand-gold shrink-0 animate-pulse" />
-                <span className="text-[8px] sm:text-[9.5px] font-mono text-brand-gold font-bold uppercase tracking-widest leading-none">
-                  STRATEGIC CONSTRUCTION PARTNERSHIP
-                </span>
-              </div>
-            </motion.div>
+            <HeroShowcaseSlider t={t} />
           </div>
 
+        </div>
+      </div>
+
+      {/* Rebuilders-Style Bottom High-Density Corporate Stats Banner */}
+      <div className="relative z-20 mt-16 border-y border-brand-gold/15 bg-brand-charcoal/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-brand-gold/15">
+            <div className="pt-4 md:pt-0">
+              <span className="font-title text-3xl sm:text-4xl font-black text-brand-gold block antialiased">
+                450+
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-brand-metal uppercase tracking-widest block mt-1.5">
+                {t('Projects Completed')}
+              </span>
+            </div>
+            <div className="pt-4 md:pt-0 pl-1">
+              <span className="font-title text-3xl sm:text-4xl font-black text-brand-gold block antialiased">
+                25+
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-brand-metal uppercase tracking-widest block mt-1.5">
+                {t('Years Experience')}
+              </span>
+            </div>
+            <div className="pt-4 md:pt-0 pl-1">
+              <span className="font-title text-3xl sm:text-4xl font-black text-brand-gold block antialiased">
+                100%
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-brand-metal uppercase tracking-widest block mt-1.5">
+                {t('Insured & Licensed')}
+              </span>
+            </div>
+            <div className="pt-4 md:pt-0 pl-1">
+              <span className="font-title text-3xl sm:text-4xl font-black text-brand-gold block antialiased">
+                0.5mm
+              </span>
+              <span className="text-[10px] sm:text-xs font-mono font-bold text-brand-metal uppercase tracking-widest block mt-1.5">
+                {t('Precision Guarantee')}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+// Sub-component: High-end project slideshow
+import { useState, useEffect } from 'react';
+
+interface ShowcaseSlide {
+  id: number;
+  title: Record<string, string>;
+  category: Record<string, string>;
+  location: string;
+  specs: Array<{ label: Record<string, string>; value: string }>;
+  imageUrl: string;
+}
+
+const HERO_SLIDES: ShowcaseSlide[] = [
+  {
+    id: 1,
+    title: {
+      en: 'The Conant Estate Luxury Deck',
+      es: 'Terraza de Lujo Finca Conant',
+      pt: 'Deck de Luxo do Conant Estate'
+    },
+    category: {
+      en: 'Luxury Residential',
+      es: 'Residencial de Lujo',
+      pt: 'Residencial de Luxo'
+    },
+    location: 'Beverly, MA',
+    specs: [
+      { label: { en: 'Area', es: 'Área', pt: 'Área' }, value: '1,200 sq. ft.' },
+      { label: { en: 'Materials', es: 'Materiales', pt: 'Materiais' }, value: 'Hardwood Azek' },
+      { label: { en: 'Structure', es: 'Estructura', pt: 'Estruturação' }, value: 'Grade-9 Treated Steel' }
+    ],
+    imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1000'
+  },
+  {
+    id: 2,
+    title: {
+      en: 'Waterfront Framing Engineering',
+      es: 'Ingeniería Estructural Salem',
+      pt: 'Engenharia de Estrutura Salem'
+    },
+    category: {
+      en: 'Structural Engineering',
+      es: 'Ingeniería Estructural',
+      pt: 'Engenharia Estrutural'
+    },
+    location: 'Salem, MA',
+    specs: [
+      { label: { en: 'Framing System', es: 'Marco Estructural', pt: 'Sistemas Frame' }, value: 'Heavy Wood & Alloy' },
+      { label: { en: 'Wind Capacity', es: 'Carga Máx', pt: 'Resistência Vento' }, value: 'Up to 140 MPH' },
+      { label: { en: 'Standard', es: 'Norma Técnica', pt: 'Padrão Rigoroso' }, value: 'MA 9th Ed Compliant' }
+    ],
+    imageUrl: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1000'
+  },
+  {
+    id: 3,
+    title: {
+      en: 'Andover Chevron Masterwork',
+      es: 'Chevron de Lujo Andover',
+      pt: 'Obra Prisma Chevron Andover'
+    },
+    category: {
+      en: 'Commercial Contracting',
+      es: 'Contratacción Comercial',
+      pt: 'Contratos Comerciais'
+    },
+    location: 'Andover, MA',
+    specs: [
+      { label: { en: 'Wood Specie', es: 'Tipo de Madera', pt: 'Madeira Nobre' }, value: 'European White Oak' },
+      { label: { en: 'Plank Size', es: 'Dimensiones', pt: 'Tamanho Prancha' }, value: '8-inch Select Grade' },
+      { label: { en: 'Acoustics', es: 'Índice Acústico', pt: 'Classif. Acústica' }, value: 'IIC 62 Suppressed' }
+    ],
+    imageUrl: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&q=80&w=1000'
+  }
+];
+
+function HeroShowcaseSlider({ t }: { t: (key: string) => string }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const currentLang = localStorage.getItem('language') || 'en';
+
+  useEffect(() => {
+    setProgress(0);
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          handleNext();
+          return 0;
+        }
+        return prev + 1;
+      });
+    }, 50); // 5 seconds duration (50ms * 100)
+
+    return () => clearInterval(interval);
+  }, [currentIndex]);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === HERO_SLIDES.length - 1 ? 0 : prev + 1));
+  };
+
+  const slide = HERO_SLIDES[currentIndex];
+  const activeTitle = slide.title[currentLang] || slide.title['en'];
+  const activeCategory = slide.category[currentLang] || slide.category['en'];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/3] lg:aspect-[4/5] xl:aspect-[4/5.2] border-2 border-brand-gold/45 rounded-lg overflow-hidden glass-premium shadow-2xl"
+    >
+      {/* Slide Image Background */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={slide.imageUrl}
+          alt={activeTitle}
+          className="w-full h-full object-cover transition-all duration-1000 scale-[1.03] select-none filter brightness-[0.6] contrast-[1.05]"
+          referrerPolicy="no-referrer"
+        />
+        {/* Subtle glass blueprint lines overlapping the image */}
+        <div className="absolute inset-0 blueprint-grid opacity-15 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-brand-charcoal/20" />
+      </div>
+
+      {/* Engineering Accent Corner Frames */}
+      <div className="absolute top-0 right-0 w-12 h-[2px] bg-brand-gold z-10" />
+      <div className="absolute top-0 right-0 w-[2px] h-12 bg-brand-gold z-10" />
+      <div className="absolute bottom-0 left-0 w-12 h-[2px] bg-brand-gold z-10" />
+      <div className="absolute bottom-0 left-0 w-[2px] h-12 bg-brand-gold z-10" />
+
+      {/* Slide Index Badge Top Right */}
+      <div className="absolute top-4 left-4 z-10 bg-brand-charcoal/80 backdrop-blur-md border border-brand-gold/30 px-3 py-1 font-mono text-[9px] font-bold text-brand-gold tracking-widest rounded-sm">
+        0{currentIndex + 1} / 0{HERO_SLIDES.length}
+      </div>
+
+      {/* Slide Floating Tech Categories Badge */}
+      <div className="absolute top-4 right-4 z-10 flex gap-1.5">
+        <div className="bg-[#0B1F2A]/90 backdrop-blur-md border border-emerald-500/30 text-emerald-400 px-2.5 py-1 font-mono text-[8px] uppercase tracking-wider rounded-sm flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span>LIVE SPEC</span>
+        </div>
+      </div>
+
+      {/* Main Glassmorphic Slide Information Box */}
+      <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col gap-3">
+        {/* Glass Box */}
+        <div className="bg-brand-charcoal/85 backdrop-blur-xl border border-brand-gold/25 p-4 sm:p-5 rounded-md shadow-2xl relative overflow-hidden">
+          {/* Metallic gloss */}
+          <div className="absolute top-0 left-0 w-full h-[1px] bg-white/20" />
+          
+          <span className="text-[9px] font-mono font-bold text-brand-gold uppercase tracking-[0.2em] block mb-1">
+            {activeCategory}
+          </span>
+          <h3 className="font-title text-base sm:text-lg md:text-xl font-black text-brand-ice uppercase tracking-normal leading-tight mb-2.5">
+            {activeTitle}
+          </h3>
+
+          {/* Specs List */}
+          <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-brand-gold/15 text-left mb-1">
+            {slide.specs.map((spec, sIdx) => {
+              const activeLabel = spec.label[currentLang] || spec.label['en'];
+              return (
+                <div key={sIdx} className="flex flex-col">
+                  <span className="text-[7.5px] sm:text-[8px] text-brand-metal font-mono uppercase tracking-wider leading-none">
+                    {activeLabel}
+                  </span>
+                  <span className="text-[9.5px] sm:text-[10px] font-heading font-black text-brand-ice tracking-tight mt-1 truncate">
+                    {spec.value}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Location Badge */}
+          <div className="mt-3 pt-2 border-t border-brand-gold/10 flex items-center justify-between">
+            <span className="flex items-center gap-1 text-[9px] font-mono text-brand-metal">
+              <MapPin className="w-3 h-3 text-brand-gold shrink-0" />
+              <span>{slide.location}</span>
+            </span>
+            <span className="text-[8px] sm:text-[9px] font-mono text-brand-gold font-bold uppercase tracking-widest">
+              G-GIANT // ARQEVON
+            </span>
+          </div>
+        </div>
+
+        {/* Action controls row */}
+        <div className="flex items-center justify-between gap-4 bg-brand-charcoal/80 backdrop-blur-md border border-brand-gold/20 p-2 rounded">
+          {/* Previous Slide Button */}
+          <button
+            onClick={handlePrev}
+            className="w-8 h-8 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold/10 transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          {/* Slider duration progress visualizer bar */}
+          <div className="flex-1 bg-brand-gold/10 h-1 rounded-full relative overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-brand-gold to-brand-goldlight h-full transition-all duration-75"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          {/* Next Slide Button */}
+          <button
+            onClick={handleNext}
+            className="w-8 h-8 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold/10 transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+

@@ -1,8 +1,10 @@
 import React from 'react';
-import { Award, ShieldAlert, ArrowUpCircle } from 'lucide-react';
+import { Award, ShieldAlert, ArrowUpCircle, Linkedin, Instagram, Home } from 'lucide-react';
 import { GGiantLogo, ArqevonLogo } from './BrandingLogos';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const handleScrollToTop = () => {
@@ -46,6 +48,42 @@ export default function Footer() {
               <span className="text-[10px] font-mono text-brand-gold tracking-wider uppercase font-bold">
                 Licensed MA Supervisor cs-113295 & HIC 204918
               </span>
+            </div>
+
+            {/* Premium Social Media Icons */}
+            <div className="mt-8">
+              <span className="text-[10px] font-mono text-brand-gold uppercase tracking-wider font-bold block mb-3">
+                {t('Connect & Follow')}
+              </span>
+              <div className="flex gap-3">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8.5 h-8.5 rounded-full bg-brand-graphite border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight transition-all shadow-lg active:scale-95 cursor-pointer"
+                  title="LinkedIn"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8.5 h-8.5 rounded-full bg-brand-graphite border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight transition-all shadow-lg active:scale-95 cursor-pointer"
+                  title="Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://houzz.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8.5 h-8.5 rounded-full bg-brand-graphite border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-goldlight transition-all shadow-lg active:scale-95 cursor-pointer"
+                  title="Houzz"
+                >
+                  <Home className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
 

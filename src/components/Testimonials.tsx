@@ -2,8 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { TESTIMONIALS } from '../data/content';
 import { ChevronLeft, ChevronRight, Star, Quote, Award, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Testimonials() {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -49,16 +51,16 @@ export default function Testimonials() {
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2.5 h-4 bg-brand-gold inline-block rounded-xs" />
             <span className="text-xs font-heading font-black text-brand-gold tracking-widest uppercase">
-              Corporate Integrity & Social Proof
+              {t('Corporate Integrity & Social Proof')}
             </span>
           </div>
           <h2 className="font-title text-3xl sm:text-4xl md:text-5xl font-black text-brand-ice uppercase tracking-tight leading-none">
             Partnership Achievements &<br />
-            <span className="gold-text-gradient">Certified Client Testimonials</span>
+            <span className="gold-text-gradient">{t('Certified Client Testimonials')}</span>
           </h2>
           <div className="w-16 h-1 bg-brand-gold mx-auto my-5" />
           <p className="font-sans text-brand-metal text-sm sm:text-base leading-relaxed font-light">
-            Read direct reports and letters of appreciation from high-spec residential estate owners and commercial property developers. Our dedication to premium construction and strict budget alignment is detailed below.
+            {t('Read direct reports and letters of appreciation from high-spec residential estate owners and commercial property developers. Our dedication to premium construction and strict budget alignment is detailed below.')}
           </p>
         </div>
 
@@ -77,7 +79,7 @@ export default function Testimonials() {
             
             <div className="absolute top-4 right-6 text-brand-gold/15 pointer-events-none">
               <span className="font-mono text-xs font-bold uppercase tracking-widest">
-                VERIFIED SOCIAL REPORT // T5_REF
+                {t('VERIFIED SOCIAL REPORT // T5_REF')}
               </span>
             </div>
 
@@ -86,7 +88,7 @@ export default function Testimonials() {
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="font-mono text-[10px] text-brand-gold tracking-widest uppercase font-bold">
-                  TRANSPARENT FIDELITY SCORE: 100%
+                  {t('TRANSPARENT FIDELITY SCORE: 100%')}
                 </span>
               </div>
               <div className="flex items-center gap-1 text-brand-gold">
@@ -108,7 +110,7 @@ export default function Testimonials() {
                   className="space-y-6"
                 >
                   <blockquote className="font-sans text-brand-ice text-base sm:text-lg md:text-xl font-normal leading-relaxed text-left md:text-justify text-justify">
-                    "{activeTest.content}"
+                    "{t(activeTest.content)}"
                   </blockquote>
 
                   {/* Profile Layout Block */}
@@ -118,16 +120,16 @@ export default function Testimonials() {
                         {activeTest.author}
                       </h4>
                       <p className="font-sans text-brand-goldlight text-xs font-semibold uppercase tracking-wider mt-0.5">
-                        {activeTest.role} • {activeTest.location}
+                        {t(activeTest.role)} • {activeTest.location}
                       </p>
                     </div>
 
                     <div className="bg-brand-charcoal/80 border border-brand-gold/30 px-3.5 py-2 rounded flex items-center gap-2 max-w-fit">
                       <Award className="w-4 h-4 text-brand-gold" />
                       <div>
-                        <span className="text-[8px] text-brand-metal font-mono block uppercase leading-none">PROJECT COMMISSION</span>
+                        <span className="text-[8px] text-brand-metal font-mono block uppercase leading-none">{t('PROJECT COMMISSION')}</span>
                         <span className="text-xs text-brand-ice font-bold font-heading uppercase tracking-wide">
-                          {activeTest.projectType}
+                          {t(activeTest.projectType)}
                         </span>
                       </div>
                     </div>
@@ -138,9 +140,9 @@ export default function Testimonials() {
 
             {/* Decorative bottom lines */}
             <div className="border-t border-brand-gold/10 mt-8 pt-4 flex justify-between items-center text-[10px] text-brand-metal/40 font-mono">
-              <span>ACTIVE MONITOR DESK: INTERACTIVE_SLIDE_v1.0</span>
+              <span>{t('ACTIVE MONITOR DESK: INTERACTIVE_SLIDE_v1.0')}</span>
               <span className="flex items-center gap-1 text-brand-gold/60">
-                <Sparkles className="w-3.5 h-3.5" /> High-Spec Quality Guarantee
+                <Sparkles className="w-3.5 h-3.5" /> {t('High-Spec Quality Guarantee')}
               </span>
             </div>
           </div>
@@ -199,7 +201,7 @@ export default function Testimonials() {
                 {item.stat}
               </span>
               <span className="font-sans text-[11px] text-brand-metal tracking-wider uppercase font-semibold block mt-1.5">
-                {item.label}
+                {t(item.label)}
               </span>
             </div>
           ))}
